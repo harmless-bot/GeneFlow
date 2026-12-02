@@ -519,6 +519,7 @@ Answer using this real data. Be concise (2-3 sentences max).`;
             onChange={e => setTerminalInput(e.target.value)}
             style={{ flex: 1, background: 'transparent', border: 'none', color: 'var(--text)', outline: 'none', fontFamily: 'var(--mono)', fontSize: '11px' }} 
             placeholder="Ask AI about the simulation..."
+            aria-label="Ask AI about the simulation"
           />
           <button type="submit" className="btn" style={{ marginLeft: '12px' }}>SEND ↵</button>
         </form>
