@@ -349,6 +349,7 @@ Answer using this real data. Be concise (2-3 sentences max).`;
           <input 
             id="groq-key"
             type="password" 
+            aria-label="Groq API Key"
             placeholder="gsk_..." 
             value={groqKey} 
             onChange={handleKeyChange} 
@@ -393,6 +394,7 @@ Answer using this real data. Be concise (2-3 sentences max).`;
                 <input 
                   id={`config-${c.key}`}
                   type="range" min={c.min} max={c.max} step={c.step} value={config[c.key]} 
+                  aria-label={c.label}
                   onChange={e => setConfig({...config, [c.key]: parseFloat(e.target.value)})}
                   disabled={gaState === 'running'}
                 />
@@ -400,7 +402,7 @@ Answer using this real data. Be concise (2-3 sentences max).`;
             ))}
             <div style={{ display: 'flex', gap: '4px', marginTop: '16px' }}>
               {['slow', 'normal', 'fast'].map(s => (
-                <button key={s} className={`btn ${config.speed === s ? 'active' : ''}`} style={{flex: 1}} onClick={() => setConfig({...config, speed: s})}>
+                <button key={s} className={`btn ${config.speed === s ? 'active' : ''}`} style={{flex: 1}} aria-pressed={config.speed === s} onClick={() => setConfig({...config, speed: s})}>
                   {s.toUpperCase()}
                 </button>
               ))}
@@ -515,9 +517,10 @@ Answer using this real data. Be concise (2-3 sentences max).`;
           <input 
             id="terminal-input"
             type="text" 
+            aria-label="Terminal input"
             value={terminalInput}
             onChange={e => setTerminalInput(e.target.value)}
-            style={{ flex: 1, background: 'transparent', border: 'none', color: 'var(--text)', outline: 'none', fontFamily: 'var(--mono)', fontSize: '11px' }} 
+            style={{ flex: 1, background: 'transparent', border: 'none', color: 'var(--text)', fontFamily: 'var(--mono)', fontSize: '11px' }}
             placeholder="Ask AI about the simulation..."
           />
           <button type="submit" className="btn" style={{ marginLeft: '12px' }}>SEND ↵</button>
