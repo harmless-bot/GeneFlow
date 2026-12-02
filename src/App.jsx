@@ -352,6 +352,7 @@ Answer using this real data. Be concise (2-3 sentences max).`;
             placeholder="gsk_..." 
             value={groqKey} 
             onChange={handleKeyChange} 
+            aria-label="Groq API Key"
             style={{ background: '#000', border: '1px solid var(--dim)', color: 'var(--text)', padding: '4px 8px', borderRadius: '3px', width: '200px', fontFamily: 'var(--mono)', fontSize: '11px' }}
           />
           <span style={{ color: keyStatus === 'empty' ? 'var(--dim)' : keyStatus === 'testing' ? 'var(--amber)' : keyStatus === 'valid' ? 'var(--green)' : 'var(--red)' }}>
@@ -400,7 +401,7 @@ Answer using this real data. Be concise (2-3 sentences max).`;
             ))}
             <div style={{ display: 'flex', gap: '4px', marginTop: '16px' }}>
               {['slow', 'normal', 'fast'].map(s => (
-                <button key={s} className={`btn ${config.speed === s ? 'active' : ''}`} style={{flex: 1}} onClick={() => setConfig({...config, speed: s})}>
+                <button key={s} className={`btn ${config.speed === s ? 'active' : ''}`} style={{flex: 1}} aria-pressed={config.speed === s} onClick={() => setConfig({...config, speed: s})}>
                   {s.toUpperCase()}
                 </button>
               ))}
@@ -517,6 +518,7 @@ Answer using this real data. Be concise (2-3 sentences max).`;
             type="text" 
             value={terminalInput}
             onChange={e => setTerminalInput(e.target.value)}
+            aria-label="Terminal input"
             style={{ flex: 1, background: 'transparent', border: 'none', color: 'var(--text)', outline: 'none', fontFamily: 'var(--mono)', fontSize: '11px' }} 
             placeholder="Ask AI about the simulation..."
           />
