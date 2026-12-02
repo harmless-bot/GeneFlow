@@ -398,9 +398,9 @@ Answer using this real data. Be concise (2-3 sentences max).`;
                 />
               </div>
             ))}
-            <div style={{ display: 'flex', gap: '4px', marginTop: '16px' }}>
+            <div role="group" aria-label="Simulation Speed" style={{ display: 'flex', gap: '4px', marginTop: '16px' }}>
               {['slow', 'normal', 'fast'].map(s => (
-                <button key={s} className={`btn ${config.speed === s ? 'active' : ''}`} style={{flex: 1}} onClick={() => setConfig({...config, speed: s})}>
+                <button key={s} className={`btn ${config.speed === s ? 'active' : ''}`} aria-pressed={config.speed === s} style={{flex: 1}} onClick={() => setConfig({...config, speed: s})}>
                   {s.toUpperCase()}
                 </button>
               ))}
